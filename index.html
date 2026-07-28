@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tilak Jethva — Senior iOS Engineer</title>
+    <style>
+        /* ----- GLOBAL RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --text-light: #4a4a4a;
+            --accent: #007aff;
+            --accent-hover: #0056cc;
+            --border: #e5e5e5;
+            --card-bg: #f9f9f9;
+            --nav-bg: rgba(255,255,255,0.95);
+            --shadow: 0 2px 8px rgba(0,0,0,0.06);
+            --max-width: 860px;
+            --radius: 10px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0 1rem 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ----- NAVIGATION ----- */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            max-width: var(--max-width);
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.8rem 0;
+            margin-bottom: 2.5rem;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        /* Hamburger (mobile) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* ----- SECTIONS ----- */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+        }
+
+        section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 80px; /* offset for sticky nav */
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: var(--text);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            margin-bottom: 1.8rem;
+            font-size: 1.1rem;
+        }
+
+        /* ----- ABOUT ME ----- */
+        .about-content {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e0e0e0;
+            flex-shrink: 0;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ----- CV ----- */
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .cv-section h4 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--accent);
+            margin-bottom: 0.7rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.2rem;
+            display: inline-block;
+        }
+
+        .cv-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .cv-item .date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* ----- BLOGS ----- */
+        .blog-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .blog-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.4rem;
+            background: var(--card-bg);
+            transition: box-shadow 0.2s, transform 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .blog-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .blog-card h3 {
+            margin: 0 0 0.3rem;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .blog-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.6rem;
+        }
+
+        .blog-excerpt {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* ----- FOOTER ----- */
+        footer {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            width: 100%;
+            max-width: var(--max-width);
+        }
+
+        /* ----- MOBILE RESPONSIVE ----- */
+        @media (max-width: 650px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--nav-bg);
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                padding: 1.5rem 0;
+                border-bottom: 1px solid var(--border);
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .about-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cv-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print styles (for CV) – optional, keep if you want a clean PDF print */
+        @media print {
+            nav, footer, #blogs, #about {
+                display: none;
+            }
+            #cv {
+                display: block !important;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" class="logo">Tilak Jethva</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#cv">CV</a></li>
+            <li><a href="#blogs">Blogs</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <!-- Replace with your own photo: <img src="your-photo.jpg" alt="Tilak Jethva" class="avatar"> -->
+                <div class="avatar" style="background: linear-gradient(135deg, #007aff, #5856d6); display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold;">TJ</div>
+                <div class="about-text">
+                    <p class="subtitle">Senior iOS Engineer · SwiftUI / UIKit · 10+ years of experience</p>
+                    <p>Hi, I'm <span class="highlight">Tilak Jethva</span>. I craft performant, delightful iOS applications used by millions. I’m passionate about clean architecture, accessibility, and mentoring teams. Currently based in <span class="highlight">San Francisco, CA</span>.</p>
+                    <p style="margin-top:1rem;">When I’m not coding, you’ll find me contributing to open-source, writing about Swift concurrency, or exploring the latest Apple frameworks.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CV / RESUME SECTION -->
+        <section id="cv">
+            <h2>Curriculum Vitae</h2>
+            <div class="cv-grid">
+                <div class="cv-section">
+                    <h4>Experience</h4>
+                    <div class="cv-item">
+                        <strong>Lead iOS Engineer</strong> — TechCorp<br>
+                        <span class="date">Jan 2022 – Present</span>
+                        <p>Led a team of 5 iOS engineers, rebuilt the flagship app using SwiftUI + TCA, reducing crash rate by 40%.</p>
+                    </div>
+                    <div class="cv-item">
+                        <strong>Senior iOS Developer</strong> — AppVenture<br>
+                        <span class="date">Mar 2019 – Dec 2021</span>
+                        <p>Shipped 3 major features for a social media platform with 10M+ DAU, focusing on performance and modular architecture.</p>
+                    </div>
+                    <div class="cv-item">
+                        <strong>iOS Developer</strong> — StartupHub<br>
+                        <span class="date">Jun 2016 – Feb 2019</span>
+                        <p>Built the iOS app from scratch, implementing real-time chat, custom animations, and seamless iPad support.</p>
+                    </div>
+                </div>
+                <div class="cv-section">
+                    <h4>Education</h4>
+                    <div class="cv-item">
+                        <strong>B.Tech. Computer Science</strong><br>
+                        <span class="date">NIT Surat, 2012 – 2016</span>
+                    </div>
+                    <h4 style="margin-top:1.5rem;">Skills</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Swift</span>
+                        <span class="skill-tag">Objective-C</span>
+                        <span class="skill-tag">SwiftUI</span>
+                        <span class="skill-tag">UIKit</span>
+                        <span class="skill-tag">Combine</span>
+                        <span class="skill-tag">Async/Await</span>
+                        <span class="skill-tag">XCTest</span>
+                        <span class="skill-tag">CI/CD</span>
+                        <span class="skill-tag">Core Data</span>
+                        <span class="skill-tag">GraphQL</span>
+                    </div>
+                    <h4 style="margin-top:1.5rem;">Certifications</h4>
+                    <div class="cv-item">
+                        · Apple Certified iOS Developer (2018)<br>
+                        · WWDC Scholarship Winner (2020)
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 2rem; font-size:0.9rem; color: var(--text-light);">📄 <a href="#" onclick="window.print();return false;">Printable version</a> (use browser print)</p>
+        </section>
+
+        <!-- BLOGS SECTION -->
+        <section id="blogs">
+            <h2>Latest Articles</h2>
+            <div class="blog-list">
+                <!-- Blog post 1 -->
+                <a href="blog-post-template.html" class="blog-card">
+                    <h3>Understanding Swift Concurrency: Async/Await in Practice</h3>
+                    <div class="blog-meta">July 15, 2026 · 5 min read</div>
+                    <p class="blog-excerpt">A deep dive into structured concurrency, task cancellation, and how to refactor GCD code safely.</p>
+                </a>
+                <!-- Blog post 2 -->
+                <a href="blog-post-template.html" class="blog-card">
+                    <h3>Mastering SwiftUI Layout: GeometryReader vs Layout Protocol</h3>
+                    <div class="blog-meta">June 22, 2026 · 7 min read</div>
+                    <p class="blog-excerpt">When to reach for GeometryReader and when the new Layout protocol gives you cleaner, more predictable results.</p>
+                </a>
+                <!-- Blog post 3 -->
+                <a href="blog-post-template.html" class="blog-card">
+                    <h3>Building a Modular iOS App with SPM and Feature Flags</h3>
+                    <div class="blog-meta">May 10, 2026 · 6 min read</div>
+                    <p class="blog-excerpt">How to split a monolith into Swift Package Manager modules while keeping feature delivery under control.</p>
+                </a>
+            </div>
+            <p style="margin-top:1.5rem; font-size:0.9rem;">✏️ New posts coming soon. To add a blog post, duplicate <code>blog-post-template.html</code> and link it here.</p>
+        </section>
+    </div>
+
+    <footer>
+        © 2026 Tilak Jethva · Built with ❤️ and plain HTML/CSS
+    </footer>
+
+    <script>
+        // ---- Mobile menu toggle ----
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ---- Highlight active nav link on scroll ----
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        function setActiveLink() {
+            let current = '';
+            const scrollPos = window.scrollY;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollPos >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === '#' + current) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // Run on load and on scroll
+        window.addEventListener('scroll', setActiveLink);
+        window.addEventListener('load', setActiveLink);
+    </script>
+</body>
+</html>
